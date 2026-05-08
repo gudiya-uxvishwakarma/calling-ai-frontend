@@ -70,7 +70,7 @@ export default function CallLogs() {
   }
 
   return (
-    <div className="min-h-screen pt-28 pb-12 px-8">
+    <div className="min-h-screen pt-20 pb-12 px-8">
       <div className="w-full">
         {/* Header */}
         <div className="flex items-center justify-between mb-12">

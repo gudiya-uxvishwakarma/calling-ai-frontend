@@ -13,40 +13,88 @@ export function processScript(script, variables) {
   return processedScript;
 }
 
-// Trigger AI Call
+// Trigger AI Call using Bland.ai API
 export async function triggerAICall({ callLogId, phone, script, language, voice }) {
   try {
-    // AI API Integration
-    const aiApiUrl = process.env.AI_API_URL;
-    const apiKey = process.env.AI_API_KEY;
+    const blandApiKey = process.env.BLAND_API_KEY;
+    
+    if (!blandApiKey) {
+      throw new Error('BLAND_API_KEY not configured in .env file');
+    }
 
-    // Simulate AI API Call (Replace with actual AI service)
-    const response = await fetch(`${aiApiUrl}/call`, {
+    // Map language to Bland.ai language codes
+    const languageMap = {
+      english: 'babel-en',
+      hindi: 'babel-hi',
+      tamil: 'babel-ta',
+      kannada: 'babel-kn'
+    };
+
+    // Map voice names to Bland.ai voice IDs
+    const voiceMap = {
+      maya: '45bfac80-786f-409e-acd0-6c424603a12e', // Default voice
+      ryan: '45bfac80-786f-409e-acd0-6c424603a12e',
+      sarah: '45bfac80-786f-409e-acd0-6c424603a12e',
+      john: '45bfac80-786f-409e-acd0-6c424603a12e',
+      male: '45bfac80-786f-409e-acd0-6c424603a12e',
+      female: '45bfac80-786f-409e-acd0-6c424603a12e'
+    };
+
+    // Prepare Bland.ai API request payload
+    const blandPayload = {
+      phone_number: phone,
+      task: script,
+      voice: voiceMap[voice] || '45bfac80-786f-409e-acd0-6c424603a12e',
+      wait_for_greeting: false,
+      record: true,
+      answered_by_enabled: true,
+      noise_cancellation: false,
+      interruption_threshold: 500,
+      block_interruptions: false,
+      max_duration: 12,
+      model: 'base',
+      language: languageMap[language] || 'babel-en',
+      background_track: 'none',
+      endpoint: 'https://api.bland.ai',
+      voicemail_action: 'hangup',
+      webhook: `${process.env.BACKEND_URL}/webhook/ai-response`,
+      metadata: {
+        callLogId: callLogId.toString()
+      }
+    };
+
+    console.log('🤖 Triggering Bland.ai call for:', phone);
+    console.log('📋 Payload:', JSON.stringify(blandPayload, null, 2));
+
+    // Call Bland.ai API
+    const response = await fetch('https://api.bland.ai/v1/calls', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
+        'Authorization': blandApiKey
       },
-      body: JSON.stringify({
-        phone,
-        script,
-        language,
-        voice,
-        webhookUrl: `${process.env.BACKEND_URL}/webhook/ai-response`,
-        callLogId
-      })
+      body: JSON.stringify(blandPayload)
     });
 
     if (!response.ok) {
-      throw new Error('AI API call failed');
+      const errorData = await response.json().catch(() => ({}));
+      console.error('❌ Bland.ai API Error:', errorData);
+      throw new Error(`Bland.ai API Error: ${response.status} - ${JSON.stringify(errorData)}`);
     }
 
     const data = await response.json();
-    console.log('AI Call Triggered:', data);
+    console.log('✅ Bland.ai Call Triggered:', data);
+
+    // Update call log with Bland.ai call ID
+    await CallLog.findByIdAndUpdate(callLogId, {
+      status: 'calling',
+      blandCallId: data.call_id,
+      response: 'Call initiated via Bland.ai'
+    });
     
     return data;
   } catch (error) {
-    console.error('AI Service Error:', error);
+    console.error('❌ Bland.ai Service Error:', error.message);
     
     // Update call log as failed
     await CallLog.findByIdAndUpdate(callLogId, {

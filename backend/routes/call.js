@@ -58,10 +58,27 @@ router.get('/', async (req, res) => {
     if (campaignId) filter.campaignId = campaignId;
 
     const calls = await CallLog.find(filter)
-      .populate('campaignId', 'name')
+      .populate('campaignId', 'name language')
       .sort({ createdAt: -1 });
     
-    res.json({ success: true, data: calls });
+    // Map fields to match frontend expectations
+    const mappedCalls = calls.map(call => ({
+      _id: call._id,
+      leadName: call.name,
+      phoneNumber: call.phone,
+      status: call.status,
+      duration: call.duration,
+      response: call.response,
+      transcript: call.transcript,
+      recordingUrl: call.recordingUrl,
+      result: call.result,
+      language: call.campaignId?.language || 'english',
+      campaignId: call.campaignId,
+      createdAt: call.createdAt,
+      completedAt: call.completedAt
+    }));
+    
+    res.json({ success: true, data: mappedCalls });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
   }
@@ -83,11 +100,30 @@ router.get('/:id', async (req, res) => {
 // Get Live Calls (Ongoing)
 router.get('/live/ongoing', async (req, res) => {
   try {
-    const liveCalls = await CallLog.find({ status: 'calling' })
-      .populate('campaignId', 'name')
+    const liveCalls = await CallLog.find({ 
+      status: { $in: ['calling', 'ringing', 'answered'] }
+    })
+      .populate('campaignId', 'name language')
       .sort({ createdAt: -1 });
     
-    res.json({ success: true, data: liveCalls });
+    // Map fields to match frontend expectations
+    const mappedCalls = liveCalls.map(call => ({
+      _id: call._id,
+      leadName: call.name,
+      phoneNumber: call.phone,
+      status: call.status,
+      duration: call.duration,
+      response: call.response,
+      transcript: call.transcript,
+      recordingUrl: call.recordingUrl,
+      result: call.result,
+      language: call.campaignId?.language || 'english',
+      campaignId: call.campaignId,
+      createdAt: call.createdAt,
+      completedAt: call.completedAt
+    }));
+    
+    res.json({ success: true, data: mappedCalls });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
   }

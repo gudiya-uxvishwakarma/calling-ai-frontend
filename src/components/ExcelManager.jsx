@@ -156,7 +156,7 @@ export default function ExcelManager() {
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-12 px-8">
+    <div className="min-h-screen pt-20 pb-12 px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">

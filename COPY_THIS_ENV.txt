@@ -1,0 +1,51 @@
+========================================
+COPY THIS TO YOUR BACKEND .env FILE
+========================================
+
+Instructions:
+1. Copy everything below this line
+2. Open: C:\Users\adars\Downloads\backend (2)\.env
+3. Delete everything in that file
+4. Paste this content
+5. Replace YOUR_BLAND_API_KEY with your actual key from https://app.bland.ai
+6. Save the file
+7. Run: npm start
+
+========================================
+
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/ai-calling
+BLAND_API_KEY=YOUR_BLAND_API_KEY
+BACKEND_URL=http://localhost:5000
+NODE_ENV=development
+JWT_SECRET=your_super_secret_jwt_key_change_in_production_12345
+
+========================================
+IMPORTANT NOTES:
+========================================
+
+1. Get Bland.ai API Key:
+   - Sign up: https://app.bland.ai/register
+   - Go to Settings → API Keys
+   - Create new key (starts with sk-...)
+   - Replace YOUR_BLAND_API_KEY above
+
+2. MongoDB Options:
+   
+   Option A - Local MongoDB:
+   - Download: https://www.mongodb.com/try/download/community
+   - Install and run: net start MongoDB
+   
+   Option B - MongoDB Atlas (Cloud):
+   - Sign up: https://www.mongodb.com/cloud/atlas
+   - Create free cluster
+   - Get connection string
+   - Replace MONGODB_URI with:
+     mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/ai-calling
+
+3. Add Bland.ai Credits:
+   - Go to Billing in Bland.ai dashboard
+   - Add minimum $10 (covers ~100 minutes)
+   - Each call costs $0.09-0.12 per minute
+
+========================================

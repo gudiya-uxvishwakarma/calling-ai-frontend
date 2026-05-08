@@ -17,8 +17,8 @@ const campaignSchema = new mongoose.Schema({
   },
   voice: {
     type: String,
-    enum: ['male', 'female'],
-    default: 'female'
+    enum: ['maya', 'ryan', 'sarah', 'john', 'male', 'female'],
+    default: 'maya'
   },
   triggerType: {
     type: String,

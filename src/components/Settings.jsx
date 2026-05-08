@@ -60,19 +60,19 @@ export default function Settings() {
   }
 
   return (
-    <div className="min-h-screen pt-28 pb-12 px-8">
+    <div className="min-h-screen pt-20 pb-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-3 bg-gradient-to-r from-purple-100 to-blue-100 text-purple-700 px-6 py-3 rounded-full mb-6 shadow-lg">
-            <SettingsIcon className="w-6 h-6" />
+        <div className="text-center mb-8 sm:mb-12">
+          <div className="inline-flex items-center gap-2 sm:gap-3 bg-gradient-to-r from-purple-100 to-blue-100 text-purple-700 px-4 sm:px-6 py-2 sm:py-3 rounded-full mb-4 sm:mb-6 shadow-lg text-sm sm:text-base">
+            <SettingsIcon className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
             <span className="font-semibold">System Configuration</span>
           </div>
-          <h1 className="text-5xl font-black text-gray-900 mb-4">AI Settings</h1>
-          <p className="text-xl text-gray-600">Configure your AI calling system preferences</p>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 mb-3 sm:mb-4">AI Settings</h1>
+          <p className="text-base sm:text-lg lg:text-xl text-gray-600">Configure your AI calling system preferences</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-white rounded-3xl shadow-2xl p-10 space-y-8">
+        <form onSubmit={handleSubmit} className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl p-6 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
           {/* Default Language */}
           <div className="group">
             <label className="block text-lg font-bold text-gray-900 mb-3">

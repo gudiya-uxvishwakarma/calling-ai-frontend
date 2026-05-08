@@ -7,7 +7,7 @@ export default function CampaignSetup() {
     name: '',
     script: '',
     language: 'english',
-    voice: 'female',
+    voice: 'maya',
     triggerType: 'manual'
   });
   const [loading, setLoading] = useState(false);
@@ -27,7 +27,7 @@ export default function CampaignSetup() {
         name: '',
         script: '',
         language: 'english',
-        voice: 'female',
+        voice: 'maya',
         triggerType: 'manual'
       });
       
@@ -41,7 +41,7 @@ export default function CampaignSetup() {
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-12 px-8">
+    <div className="min-h-screen pt-20 pb-12 px-8">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
@@ -116,16 +116,19 @@ export default function CampaignSetup() {
             {/* Voice */}
             <div>
               <label className="block text-lg font-bold text-gray-900 mb-3">
-                Voice
+                AI Voice
               </label>
               <select
                 value={formData.voice}
                 onChange={(e) => setFormData({ ...formData, voice: e.target.value })}
                 className="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-purple-500/20 focus:border-purple-500 transition-all text-lg font-medium appearance-none bg-white cursor-pointer"
               >
-                <option value="female">👩 Female Voice</option>
-                <option value="male">👨 Male Voice</option>
+                <option value="maya">👩 Maya - Female (Natural, Multilingual)</option>
+                <option value="ryan">👨 Ryan - Male (Professional)</option>
+                <option value="sarah">👩 Sarah - Female (Friendly)</option>
+                <option value="john">👨 John - Male (Authoritative)</option>
               </select>
+              <p className="mt-2 text-sm text-gray-500">Powered by Bland.ai - Natural AI voices</p>
             </div>
           </div>
 

@@ -20,7 +20,7 @@ const callLogSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ['pending', 'calling', 'completed', 'failed', 'no-answer'],
+    enum: ['pending', 'calling', 'ringing', 'answered', 'completed', 'failed', 'no-answer'],
     default: 'pending'
   },
   duration: {
@@ -37,6 +37,14 @@ const callLogSchema = new mongoose.Schema({
     default: ''
   },
   recordingUrl: {
+    type: String,
+    default: ''
+  },
+  blandCallId: {
+    type: String,
+    default: ''
+  },
+  transcript: {
     type: String,
     default: ''
   },

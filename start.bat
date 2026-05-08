@@ -35,6 +35,29 @@ if not exist "backend\.env" (
 echo.
 echo ✅ Setup complete!
 echo.
+echo Checking MongoDB...
+echo ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+sc query MongoDB | find "RUNNING" >nul
+if %errorlevel% == 0 (
+    echo ✅ MongoDB is running
+) else (
+    echo ⚠️  MongoDB is not running. Attempting to start...
+    net start MongoDB >nul 2>&1
+    if %errorlevel% == 0 (
+        echo ✅ MongoDB started successfully
+    ) else (
+        echo ❌ MongoDB not found or failed to start
+        echo.
+        echo Please install MongoDB from:
+        echo https://www.mongodb.com/try/download/community
+        echo.
+        echo Or check backend\MONGODB_SETUP.md for instructions
+        echo.
+        echo Press any key to continue anyway (backend will show error)...
+        pause >nul
+    )
+)
+echo.
 echo Starting services...
 echo ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 echo.
